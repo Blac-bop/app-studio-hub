@@ -68,9 +68,8 @@
   </div>
 
   <script>
-    // ⚠️ IMPORTANT: Replace "yourhandle" below with your actual X username (without the @)
     const xHandle = "Visibile189829";
-    document.getElementById("xProfile").href = `https://x.com{xHandle}`;
+    document.getElementById("xProfile").href = ["https:/", "x" + ".com", xHandle].join("/");
 
     const creatorApps = [
       {
@@ -143,7 +142,7 @@
             <div class="status-pill">● You Are Here</div>
           `;
         } else {
-          const url = `https://${app.host}.vercel.app`;
+          const url = ["https:/", app.host + ".vercel" + ".app"].join("/");
           card.className = app.featured ? "card featured" : "card";
           card.innerHTML = `
             <div>
@@ -163,4 +162,3 @@
   </script>
 </body>
 </html>
-
