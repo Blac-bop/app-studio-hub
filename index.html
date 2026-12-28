@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My App Studio — 7 Apps in 7 Days</title>
+  <title>My App Studio — 7 Apps Built in Public</title>
+  <meta name="description" content="Learned to code by shipping real, free web apps from scratch—including an AI X Hook Generator, Reply & Thread Builder, and Post Previewer." />
+
+  <!-- Open Graph / X Link Preview Tags -->
+  <meta property="og:title" content="My App Studio — 7 Apps Built in Public" />
+  <meta property="og:description" content="Free AI creator tools & web utilities built from scratch and hosted on Vercel." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="My App Studio — 7 Apps Built in Public" />
+  <meta name="twitter:description" content="Free AI creator tools & web utilities built from scratch." />
+
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #fafafa; margin: 0; padding: 48px 16px; display: flex; justify-content: center; }
     .container { max-width: 860px; width: 100%; }
@@ -11,47 +21,77 @@
     .badge { display: inline-block; background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
     h1 { font-size: 2.35rem; margin: 0 0 10px; letter-spacing: -0.02em; }
     p.bio { color: #a1a1aa; font-size: 1.05rem; max-width: 560px; margin: 0 auto 22px; line-height: 1.5; }
-    .x-btn { display: inline-block; background: #fafafa; color: #09090b; font-weight: 700; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; }
+    .x-btn { display: inline-block; background: #fafafa; color: #09090b; font-weight: 700; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; transition: background 0.2s; }
     .x-btn:hover { background: #e4e4e7; }
+
+    .section-label { font-size: 0.8rem; font-weight: 700; color: #71717a; text-transform: uppercase; letter-spacing: 0.08em; margin: 36px 0 14px; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ""; flex: 1; height: 1px; background: #27272a; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
     .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, transform 0.2s; }
     .card:hover { border-color: #3f3f46; transform: translateY(-2px); }
     .card.featured { border-color: #3730a3; background: linear-gradient(180deg, #18181b 0%, #13122b 100%); }
+    .card.meta { border-style: dashed; border-color: #3f3f46; background: #121215; }
+    .card.meta:hover { transform: none; }
+
     .day-tag { font-size: 0.75rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .card.featured .day-tag { color: #a5b4fc; }
+    .card.meta .day-tag { color: #71717a; }
+
     .card h2 { font-size: 1.18rem; margin: 0 0 8px; }
     .card p { color: #a1a1aa; font-size: 0.9rem; line-height: 1.45; margin: 0 0 18px; }
-    .launch-btn { display: inline-block; text-align: center; background: #27272a; color: #fafafa; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
+
+    .launch-btn { display: inline-block; text-align: center; background: #27272a; color: #fafafa; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; transition: background 0.2s; }
     .launch-btn:hover { background: #3f3f46; }
     .card.featured .launch-btn { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #09090b; font-weight: 700; }
-    footer { text-align: center; color: #52525b; font-size: 0.85rem; margin-top: 48px; }
+    .status-pill { display: inline-block; text-align: center; background: #18181b; border: 1px solid #27272a; color: #71717a; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
+
+    footer { text-align: center; color: #52525b; font-size: 0.85rem; margin-top: 52px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">🚀 7 Apps in 7 Days • Built in Public</div>
+      <div class="badge">🚀 7 Apps • Built in Public</div>
       <h1>My App Studio</h1>
       <p class="bio">Learned to code by shipping real, free web apps every single day from scratch. Click any app below to try it live.</p>
       <a class="x-btn" id="xProfile" href="#" target="_blank" rel="noopener noreferrer">Follow the Journey on X ↗</a>
     </header>
 
-    <div class="grid" id="appGrid"></div>
+    <div class="section-label">𝕏 Creator Suite (5 Apps)</div>
+    <div class="grid" id="creatorGrid"></div>
+
+    <div class="section-label">Utilities &amp; Studio Infrastructure</div>
+    <div class="grid" id="utilityGrid"></div>
 
     <footer>Built from scratch • Hosted on Vercel</footer>
   </div>
 
   <script>
-    // 1. Replace "yourhandle" with your X username (without the @)
-    const xHandle = "yourhandle";
-    document.getElementById("xProfile").href = ["https:/", "x" + ".com", xHandle].join("/");
+    // ⚠️ IMPORTANT: Replace "yourhandle" below with your actual X username (without the @)
+    const xHandle = "Visibile189829";
+    document.getElementById("xProfile").href = `https://x.com{xHandle}`;
 
-    // 2. All your shipped apps wired up automatically
-    const apps = [
+    const creatorApps = [
       {
-        day: "Day 01 • Creator Tool",
-        title: "⚡ X Viral Hook Generator",
-        desc: "Type any topic and generate 3 punchy tweet hooks in one click.",
-        host: "x-hook-generator-28"
+        day: "Day 08 • AI Creator Suite",
+        title: "💬 AI Reply & Thread Builder",
+        desc: "Generate high-signal X replies or turn any rough idea into a 5-tweet thread with Groq AI.",
+        host: "x-reply-thread-builder",
+        featured: true
+      },
+      {
+        day: "Day 07 • Groq AI Tool",
+        title: "⚡ AI X Hook Generator",
+        desc: "Full-stack AI hook generator with custom vibes, character counts, and 1-click X posting.",
+        host: "ai-hook-generator-5h5a",
+        featured: true
+      },
+      {
+        day: "Day 03 • Creator Tool",
+        title: "👀 Live X Post Previewer",
+        desc: "Test how your post and character count look on the timeline before publishing.",
+        host: "x-post-previewer-six"
       },
       {
         day: "Day 02 • Creator Tool",
@@ -60,11 +100,14 @@
         host: "x-thread-splitter"
       },
       {
-        day: "Day 03 • Creator Tool",
-        title: "👀 Live X Post Previewer",
-        desc: "Test how your post and character count look on the timeline before publishing.",
-        host: "x-post-previewer-six"
-      },
+        day: "Day 01 • Creator Tool",
+        title: "⚡ X Viral Hook Generator",
+        desc: "Type any topic and generate 3 punchy tweet hooks in one click.",
+        host: "x-hook-generator-28"
+      }
+    ];
+
+    const utilityApps = [
       {
         day: "Day 05 • Productivity",
         title: "🔥 Daily Habit Tracker",
@@ -78,36 +121,46 @@
         host: "bill-splitter-ebon-mu"
       },
       {
-        day: "Day 07 • Finale (Groq AI)",
-        title: "⚡ AI X Hook Generator",
-        desc: "Full-stack AI hook generator with custom vibes, character counts, and 1-click X posting.",
-        host: "ai-hook-generator-5h5a",
-        featured: true
-      },
-      { 
-        day: "Day 08 • AI Creator Suite",
-        title: "💬 AI Reply & Thread Builder",
-        desc: "Generate high-signal X replies or turn any rough idea into a 5-tweet thread with Groq AI.",
-        host: "x-reply-thread-builder",
-        featured: true
+        day: "Day 04 • Infrastructure",
+        title: "🏠 My App Studio Hub",
+        desc: "Built this central launchpad and deployment hub to house every daily build in one place.",
+        isCurrentPage: true
       }
     ];
 
-    const grid = document.getElementById("appGrid");
-    apps.forEach(app => {
-      const url = ["https:/", app.host + ".vercel" + ".app"].join("/");
-      const card = document.createElement("div");
-      card.className = app.featured ? "card featured" : "card";
-      card.innerHTML = `
-        <div>
-          <div class="day-tag">${app.day}</div>
-          <h2>${app.title}</h2>
-          <p>${app.desc}</p>
-        </div>
-        <a class="launch-btn" href="${url}" target="_blank" rel="noopener noreferrer">Try Live App ↗</a>
-      `;
-      grid.appendChild(card);
-    });
+    function renderCards(list, containerId) {
+      const grid = document.getElementById(containerId);
+      list.forEach(app => {
+        const card = document.createElement("div");
+        if (app.isCurrentPage) {
+          card.className = "card meta";
+          card.innerHTML = `
+            <div>
+              <div class="day-tag">${app.day}</div>
+              <h2>${app.title}</h2>
+              <p>${app.desc}</p>
+            </div>
+            <div class="status-pill">● You Are Here</div>
+          `;
+        } else {
+          const url = `https://${app.host}.vercel.app`;
+          card.className = app.featured ? "card featured" : "card";
+          card.innerHTML = `
+            <div>
+              <div class="day-tag">${app.day}</div>
+              <h2>${app.title}</h2>
+              <p>${app.desc}</p>
+            </div>
+            <a class="launch-btn" href="${url}" target="_blank" rel="noopener noreferrer">Try Live App ↗</a>
+          `;
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    renderCards(creatorApps, "creatorGrid");
+    renderCards(utilityApps, "utilityGrid");
   </script>
 </body>
 </html>
+
